@@ -5,6 +5,9 @@ const {
   getSale,
 } = require('../controller/saleController');
 const router = express.Router();
+const { protect } = require('../middleware/auth');
+
+router.use(protect);
 
 // 4. Routes for sales collection (/api/v1/sales)
 router.route('/').get(getAllSales).post(createSale);

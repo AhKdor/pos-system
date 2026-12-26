@@ -5,7 +5,27 @@ const Product = require('../model/Product')
 //get all sale
 const getAllSales = async (req, res) => {
   try {
-    const sales = await Sale.find();
+    const filter = {};
+
+    if (req.user.role === 'cashier') {
+      filter.user = req.user._id;
+    }
+
+    if (req.query.status) {
+      filter.paymentStatus = req.query.status;
+    }
+
+    if (req.query.from || req.query.to) {
+      filter.createdAt = {};
+      if (req.query.from) filter.createdAt.$gte = new Date(`${req.query.from}T00:00:00.000Z`);
+      if (req.query.to) filter.createdAt.$lte = new Date(`${req.query.to}T23:59:59.999Z`);
+    }
+
+    const sales = await Sale.find(filter)
+      .populate('user', 'username email')
+      .populate('customer', 'name phone')
+      .populate('items.product', 'name code')
+      .sort({ createdAt: -1 });
 
     return res.status(200).json({
       status: "success",
@@ -43,6 +63,7 @@ const createSale = async (req, res) => {
 
     // 4. Validate every product and compute totals
     const checkedItems = [];
+    const quantitiesByProduct = {};
     let totalCost = 0;
 
     for (const item of items) {
@@ -61,7 +82,18 @@ const createSale = async (req, res) => {
         });
       }
 
-      if (product.currentStock < item.quantity) {
+      const quantity = Number(item.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        return res.status(400).json({
+          status: "fail",
+          message: "Each item needs a valid quantity",
+        });
+      }
+
+      const productId = product._id.toString();
+      quantitiesByProduct[productId] = (quantitiesByProduct[productId] || 0) + quantity;
+
+      if (product.currentStock < quantitiesByProduct[productId]) {
         return res.status(400).json({
           status: "fail",
           message: `Not enough stock for ${product.name}`,
@@ -69,17 +101,16 @@ const createSale = async (req, res) => {
       }
 
       const unitPrice = product.salePrice; // costPrice , salePrice
-      const totalPrice = unitPrice * item.quantity;
 
       checkedItems.push({
         productDoc: product,
         product: product._id,
-        quantity: item.quantity,
+        quantity,
         unitPrice,
-        totalPrice,
+        totalPrice: unitPrice * quantity,
       });
 
-      totalCost += totalPrice;
+      totalCost += unitPrice * quantity;
     }
 
     // 5. Work out payment details

@@ -8,6 +8,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./components/Layout/AdminLayout.jsx";
 import CategoryIndex from "./pages/categories/CategoriesIndex.jsx";
 import ProductIndex from "./pages/products/PorductIndex.jsx";
+import SaleIndex from "./pages/sales/SaleIndex.jsx";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
               <Route index element={<Dashboard />} />
               <Route path="categories" element={<CategoryIndex />} />
               <Route path="products" element={<ProductIndex />} />
+              <Route path="sales" element={<SaleIndex />} />
               <Route element={<ProtectedRoute role="admin" />}>
                 {/* <Route path="reports" element={<Reports />} /> */}
               </Route>
