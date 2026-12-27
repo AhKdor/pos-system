@@ -1,6 +1,7 @@
 const Sale = require("../model/Sale");
 const Customer = require('../model/Customer')
 const Product = require('../model/Product')
+const { getNextSequence } = require("./counterController");
 
 //get all sale
 const getAllSales = async (req, res) => {
