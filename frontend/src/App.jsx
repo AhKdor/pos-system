@@ -12,6 +12,9 @@ import SaleIndex from "./pages/sales/SaleIndex.jsx";
 import SaleCreate from "./pages/sales/SaleCreate.jsx";
 import SaleDetail from "./pages/sales/SaleDetail.jsx";
 import SupplierIndex from "./pages/suppliers/SupplierIndex.jsx";
+import PurchaseIndex from "./pages/purchases/PurchaseIndex.jsx";
+import PurchaseCreate from "./pages/purchases/PurchaseCreate.jsx";
+import PurchaseDetail from "./pages/purchases/PurchaseDetail.jsx";
 
 function App() {
   return (
@@ -30,6 +33,9 @@ function App() {
               <Route path="sales/:id" element={<SaleDetail />} />
               <Route element={<ProtectedRoute role="admin" />}>
                 <Route path="suppliers" element={<SupplierIndex />} />
+                <Route path="purchases" element={<PurchaseIndex />} />
+                <Route path="purchases/new" element={<PurchaseCreate />} />
+                <Route path="purchases/:id" element={<PurchaseDetail />} />
                 {/* <Route path="reports" element={<Reports />} /> */}
               </Route>
             </Route>

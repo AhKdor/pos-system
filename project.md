@@ -359,8 +359,10 @@ The route is protected and requires admin access. Uploaded files are stored in `
 
 The project is an educational POS implementation and contains some incomplete or inconsistent areas:
 
-- The sidebar links to suppliers, purchases, reports, and users, but purchases, reports, and users are not currently registered as frontend routes in `App.jsx`.
-- Supplier management is implemented at `/suppliers`; purchase, report, and user frontend pages are still missing.
+- The sidebar links to suppliers, purchases, reports, and users.
+- Supplier management is implemented at `/suppliers`.
+- Purchase management is implemented at `/purchases`, with purchase creation and invoice detail pages.
+- Report and user frontend pages are still missing.
 - `userRoute.js` currently does not apply authentication or admin middleware.
 - The purchase controller calls `getNextSequence('purchase')`, but this helper is not currently imported in that file.
 - `seed.js` contains a user seed helper, but no seed script is registered in `package.json`.
