@@ -16,6 +16,7 @@ import PurchaseIndex from "./pages/purchases/PurchaseIndex.jsx";
 import PurchaseCreate from "./pages/purchases/PurchaseCreate.jsx";
 import PurchaseDetail from "./pages/purchases/PurchaseDetail.jsx";
 import ReportIndex from "./pages/reports/ReportIndex.jsx";
+import UserIndex from "./pages/users/UserIndex.jsx";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
                 <Route path="purchases/new" element={<PurchaseCreate />} />
                 <Route path="purchases/:id" element={<PurchaseDetail />} />
                 <Route path="reports" element={<ReportIndex />} />
+                <Route path="users" element={<UserIndex />} />
               </Route>
             </Route>
           </Route>

@@ -363,7 +363,7 @@ The project is an educational POS implementation and contains some incomplete or
 - Supplier management is implemented at `/suppliers`.
 - Purchase management is implemented at `/purchases`, with purchase creation and invoice detail pages.
 - Report management is implemented at `/reports`, with sales and stock reporting filters.
-- User frontend pages are still missing.
+- User management is implemented at `/users`, including creating accounts and editing profile, role, and password.
 - `userRoute.js` currently does not apply authentication or admin middleware.
 - The purchase controller calls `getNextSequence('purchase')`, but this helper is not currently imported in that file.
 - `seed.js` contains a user seed helper, but no seed script is registered in `package.json`.
